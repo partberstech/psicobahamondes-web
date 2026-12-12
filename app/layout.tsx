@@ -5,6 +5,7 @@ import Footer from '@/components/Footer'
 import ScrollToTop from '@/components/ScrollToTop'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import CookieConsent from '@/components/CookieConsent'
+import AsistenteWidget from '@/components/AsistenteWidget'
 
 export const metadata: Metadata = {
   title: 'Psicobahamondes | Neuropsicología, Eneagrama y Constelaciones Familiares',
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ScrollToTop />
         <WhatsAppButton />
         <CookieConsent />
+        <AsistenteWidget />
       </body>
     </html>
   )
