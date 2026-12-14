@@ -11,10 +11,11 @@ export type CalendarEventResult = {
  * Throws a descriptive error when credentials are missing so callers can
  * distinguish "not configured" from real API failures.
  */
-function getAuth() {
+async function getAuth() {
   const clientId = process.env.GOOGLE_CLIENT_ID
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET
-  const refreshToken = process.env.GOOGLE_REFRESH_TOKEN
+  const { getStoredRefreshToken } = await import('./google-token')
+  const refreshToken = (await getStoredRefreshToken()) || process.env.GOOGLE_REFRESH_TOKEN
   if (!clientId || !clientSecret || !refreshToken) {
     throw new Error(
       'Google Calendar no configurado: faltan GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET o GOOGLE_REFRESH_TOKEN'
@@ -63,7 +64,7 @@ function calendarsToCheck(): string[] {
  * booking calendar and any extra calendars listed in GOOGLE_BUSY_CALENDAR_IDS.
  */
 export async function getBusyTimes(start: string, end: string) {
-  const cal = google.calendar({ version: 'v3', auth: getAuth() })
+  const cal = google.calendar({ version: 'v3', auth: await getAuth() })
   const items = calendarsToCheck().map((id) => ({ id }))
   const res = await cal.freebusy.query({
     requestBody: {
@@ -105,7 +106,7 @@ export async function createBookingEvent(params: {
   sessionType?: string
 }): Promise<CalendarEventResult> {
   const { summary, description, date, time, durationMinutes, attendeeEmail, sessionType } = params
-  const cal = google.calendar({ version: 'v3', auth: getAuth() })
+  const cal = google.calendar({ version: 'v3', auth: await getAuth() })
 
   const startDateTime = `${date}T${time}:00`
   const [h, m] = time.split(':').map(Number)
@@ -177,7 +178,7 @@ export async function createBookingEvent(params: {
 /** Delete a previously created event (used to roll back failed bookings). */
 export async function deleteBookingEvent(eventId: string): Promise<boolean> {
   try {
-    const cal = google.calendar({ version: 'v3', auth: getAuth() })
+    const cal = google.calendar({ version: 'v3', auth: await getAuth() })
     await cal.events.delete({ calendarId: bookingCalendarId(), eventId, sendUpdates: 'none' })
     return true
   } catch (err: any) {
