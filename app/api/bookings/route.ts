@@ -31,6 +31,18 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       )
     }
+    // La consulta online tampoco se agenda desde la web: el paciente agenda y
+    // paga en el perfil de Pedro en Encuadrado. Aquí solo queda la Sesión Cero.
+    if (sessionType === 'consulta-telematica') {
+      return NextResponse.json(
+        {
+          error:
+            'La consulta online se agenda directamente en Encuadrado. ' +
+            'Ingresa a https://encuadrado.com/p/ps-pedro-bahamondes para agendar tu hora.',
+        },
+        { status: 400 }
+      )
+    }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: 'Email inválido' }, { status: 400 })
     }
@@ -234,18 +246,4 @@ export async function POST(request: NextRequest) {
   }
 }
 
-export async function GET() {
-  if (!process.env.TURSO_DATABASE_URL) {
-    return NextResponse.json({ bookings: [], note: 'DB not configured — no persisted bookings' })
-  }
-  try {
-    await migrate()
-    const db = getDb()
-    const rows = await db.execute(
-      'SELECT * FROM bookings ORDER BY date DESC, time DESC LIMIT 100'
-    )
-    return NextResponse.json({ bookings: rows.rows })
-  } catch {
-    return NextResponse.json({ bookings: [], note: 'DB unavailable' })
-  }
-}
+// Sin GET: la lista de reservas tiene datos de pacientes y solo se ve en /admin (con clave).

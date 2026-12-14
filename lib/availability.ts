@@ -21,7 +21,8 @@ export type ScheduleBlock = {
  * Horarios de atención por día de la semana (0=Domingo … 6=Sábado).
  * Cada tipo define las franjas en las que se generan slots de `slotMinutes`.
  * La consulta presencial NO se agenda por la web: se agenda en Osornosalud
- * (https://osornosalud.com/agenda-tu-hora/), por eso su agenda está vacía.
+ * (https://osornosalud.com/agenda-tu-hora/) y la online en Encuadrado
+ * (https://encuadrado.com/p/ps-pedro-bahamondes), por eso sus agendas están vacías.
  */
 export const SESSION_CONFIG: Record<SessionType, {
   label: string
@@ -47,15 +48,8 @@ export const SESSION_CONFIG: Record<SessionType, {
   'consulta-telematica': {
     label: 'Consulta Telemática',
     slotMinutes: 45,
-    // Mar (2): 10:00–14:00 · Mié (3): 10:00–13:00 · Jue (4): 10:00–12:00 y 15:00–17:00
-    schedule: {
-      2: [{ start: '10:00', end: '14:00' }],
-      3: [{ start: '10:00', end: '13:00' }],
-      4: [
-        { start: '10:00', end: '12:00' },
-        { start: '15:00', end: '17:00' },
-      ],
-    },
+    // No se agenda desde la web — la agenda el paciente en Encuadrado.
+    schedule: {},
   },
 }
 

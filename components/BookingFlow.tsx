@@ -19,7 +19,12 @@ interface SessionType {
   badge: string
   /** Si existe, la modalidad NO se agenda en este flujo: se deriva a este enlace externo. */
   externalUrl?: string
+  /** Nombre del sitio externo, para el texto del botón. */
+  externalName?: string
 }
+
+/** Perfil de Pedro en Encuadrado: ahí se agendan y pagan las consultas online. */
+const ENCUADRADO_URL = 'https://encuadrado.com/p/ps-pedro-bahamondes'
 
 const SESSION_TYPES: SessionType[] = [
   {
@@ -44,17 +49,20 @@ const SESSION_TYPES: SessionType[] = [
     color: '#059669',
     badge: 'Presencial',
     externalUrl: 'https://osornosalud.com/agenda-tu-hora/',
+    externalName: 'Osornosalud',
   },
   {
     id: 'consulta-telematica',
     titulo: 'Consulta Telemática',
     duracion: '45 min',
     precio: 'Fonasa · Isapre · Particular',
-    descripcion: 'Sesión online por videollamada desde cualquier lugar.',
-    schedule: 'Mar 10–14 · Mié 10–13 · Jue 10–12 y 15–17',
+    descripcion: 'Sesión online por videollamada desde cualquier lugar. Agenda tu hora y paga directamente en Encuadrado.',
+    schedule: 'Agenda vía Encuadrado',
     icono: '💻',
     color: '#7c3aed',
     badge: 'Online',
+    externalUrl: ENCUADRADO_URL,
+    externalName: 'Encuadrado',
   },
 ]
 
@@ -375,7 +383,7 @@ export default function BookingFlow() {
                           color: active ? '#ffffff' : s.color,
                         }}
                       >
-                        Agendar en osornosalud.com ↗
+                        Agendar en {s.externalName} ↗
                       </div>
                     )}
                   </motion.button>
@@ -392,7 +400,7 @@ export default function BookingFlow() {
                   className="btn px-8 py-3.5 inline-flex items-center gap-2"
                   style={{ background: session.color, color: '#ffffff' }}
                 >
-                  Agendar en Osornosalud
+                  Agendar en {session.externalName}
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                     <polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" />

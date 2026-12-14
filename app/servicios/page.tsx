@@ -75,8 +75,9 @@ type Modalidad = {
   desc: string
   detalles: string[]
   image: string
-  /** Cuando existe, el botón lleva a un sitio externo (Osornosalud) en vez de /contacto. */
+  /** Cuando existe, el botón lleva a un sitio externo (Osornosalud o Encuadrado) en vez de /contacto. */
   externalUrl?: string
+  externalName?: string
 }
 
 const modalidades: Modalidad[] = [
@@ -87,6 +88,7 @@ const modalidades: Modalidad[] = [
     detalles: ['Sesiones de 45 minutos', 'Centro médico de la red Osornosalud en Osorno', 'Enfoque integrativo personalizado', 'Agenda gestionada por Osornosalud'],
     image: '/images/cardpresencial_servicios.jpeg',
     externalUrl: 'https://osornosalud.com/agenda-tu-hora/',
+    externalName: 'Osornosalud',
   },
   {
     icon: IconGlobe,
@@ -94,6 +96,8 @@ const modalidades: Modalidad[] = [
     desc: 'La misma profundidad y rigor clínico desde cualquier lugar del mundo. Ideal para quienes viajan, viven fuera de Osorno o prefieren la comodidad de su hogar sin sacrificar calidad terapéutica.',
     detalles: ['Sesiones por videollamada segura', 'Desde cualquier país de habla hispana', 'Misma calidad clínica que presencial', 'Horarios adaptados a tu zona horaria'],
     image: '/images/cardonline_servicios.jpeg',
+    externalUrl: 'https://encuadrado.com/p/ps-pedro-bahamondes',
+    externalName: 'Encuadrado',
   },
 ]
 
@@ -128,11 +132,11 @@ const faqs = [
   },
   {
     q: '¿Cómo sé si necesito terapia presencial u online?',
-    r: 'Ambas modalidades ofrecen la misma profundidad terapéutica. Si prefieres el encuentro cara a cara, la atención presencial se agenda a través de la red Osornosalud en su sitio web. Si viajas frecuentemente o prefieres la comodidad de tu hogar, la modalidad online la agendás directamente aquí, con los mismos estándares de calidad clínica.',
+    r: 'Ambas modalidades ofrecen la misma profundidad terapéutica. Si prefieres el encuentro cara a cara, la atención presencial se agenda a través de la red Osornosalud en su sitio web. Si viajas frecuentemente o prefieres la comodidad de tu hogar, la modalidad online la agendas en Encuadrado, con los mismos estándares de calidad clínica.',
   },
   {
     q: '¿Cómo agendo una atención presencial?',
-    r: 'La atención presencial se realiza a través de la red de atención Osornosalud. Debes agendar tu hora directamente en su sitio web: osornosalud.com/agenda-tu-hora/. Las sesiones online se agendan desde esta página.',
+    r: 'La atención presencial se realiza a través de la red de atención Osornosalud. Debes agendar tu hora directamente en su sitio web: osornosalud.com/agenda-tu-hora/. Las sesiones online se agendan en Encuadrado: encuadrado.com/p/ps-pedro-bahamondes. Desde esta página puedes agendar la Sesión Cero.',
   },
   {
     q: '¿Atiendes por FONASA?',
@@ -269,7 +273,7 @@ export default function Servicios() {
                         rel="noopener noreferrer"
                         className="btn btn-primary self-start"
                       >
-                        Agendar en Osornosalud
+                        Agendar en {mod.externalName}
                         <IconArrow />
                       </a>
                     ) : (
